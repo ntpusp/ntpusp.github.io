@@ -21,6 +21,16 @@
 | `android-chrome-*.png`、`apple-touch-icon.png`、`site.webmanifest` | Android 與 Apple 裝置圖示，以及 Web App Manifest |
 | `ntpuscs-logo.svg`、`ntpuscs-logo-dark.svg` | 學生議會標誌的淺色與深色版本 |
 
+## 無障礙
+
+本頁以 WCAG 2.2 AAA 為目標設計（不宣稱已符合），並依臺灣無障礙網頁規範加入定位點。
+
+- **結構**：使用 `<header>`、`<main>`、`<footer>` 地標；定位點 `:::` 分別為上方功能區塊（`U`）、主要內容區塊（`C`）、下方功能區塊（`B`），並設有快速鍵。快速鍵的組合鍵因瀏覽器而異：Windows Chrome／Edge 為 `Alt`，Windows Firefox 為 `Alt+Shift`，macOS 為 `Control+Option`。另有「跳到主要內容」連結，鍵盤取得焦點時才顯示。
+- **色彩**：以 `light-dark()` 跟隨系統的亮色／暗色設定；一般文字對比 ≥ 7:1，邊框與焦點外框 ≥ 3:1。各色碼的對比數值寫在 `index.html` 的 CSS 註解，修改配色後請重新驗證。不支援 `light-dark()` 的舊瀏覽器會退回亮色。
+- **互動**：連結一律有底線、焦點外框 3px、點擊範圍 ≥ 44px，且皆在同一分頁開啟。
+- **內容**：`<html lang="zh-Hant-TW">`、英文名稱標註 `lang="en"`、行高 1.75、行寬上限 40em、不使用兩端對齊。標誌為裝飾性圖片（`alt=""`），名稱已由標題提供。
+- **已知限制**：本頁沒有亮暗模式切換鈕，只依系統偏好；連結目的網站的無障礙不在本專案控制範圍；頁尾的版權文字未標示年份。
+
 ## 給議會（或你們用的 AI）：使用前須修改
 
 - 若網址已非 `https://ntpuscs.github.io/`，必須修改 `index.html` 中的 `canonical` 與 JSON-LD 內所有網址。
@@ -31,6 +41,7 @@
 ## 驗證
 
 - 本機預覽：`npx serve .`
+- 無障礙：以 axe-core 檢查，tags 為 `wcag2a`、`wcag2aa`、`wcag2aaa`、`wcag21a`、`wcag21aa`、`wcag22aa`、`best-practice`，亮色與暗色各跑一次；另需人工檢查鍵盤操作與焦點。
 - 結構化資料：建議以 [Schema Markup Validator](https://validator.schema.org/) 檢查上線後的網址。
 - 搜尋引擎是否採用網站名稱與圖示，由其自行決定，我們沒辦法控制，通常需要數日到數週重新抓取。
 

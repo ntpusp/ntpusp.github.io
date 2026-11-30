@@ -6,7 +6,9 @@
     <title>國立臺北大學三峽校區學生議會</title>
     <meta name="description" content="國立臺北大學三峽校區學生議會官方入口：前往議事服務系統與學生議會官方網頁。" />
     <link rel="canonical" href="https://ntpuscs.github.io/" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
     <meta property="og:site_name" content="國立臺北大學三峽校區學生議會" />
 
     <!-- 不支援 SVG 的瀏覽器使用 favicon.ico；其餘使用可隨深色主題調色的 favicon.svg -->
@@ -48,48 +50,216 @@
     </script>
 
     <style>
-      :root { color-scheme: light dark; }
+      /*
+       * 配色與對比（以 WCAG 2.2 AAA 為目標）：
+       *   亮色  文字 #1b2530／連結 #0f2d4b／背景 #ffffff／卡片 #f3f6f9／邊框 #5a6c87
+       *         文字對背景 15.5:1、連結對背景 14.0:1、連結對卡片 12.9:1、邊框對卡片 4.9:1
+       *   暗色  文字 #e8edf2／連結 #a3c3d7／背景 #121212／卡片 #1c2530／邊框 #75a5c3
+       *         文字對背景 15.9:1、連結對背景 10.1:1、連結對卡片 8.4:1、邊框對卡片 5.8:1
+       * 一般文字須 ≥ 7:1，邊框與焦點外框等非文字元件須 ≥ 3:1。修改配色後請重新驗證。
+       */
+      :root {
+        color-scheme: light dark;
+        --target-size: 2.75rem;
+        --bg: light-dark(#ffffff, #121212);
+        --card: light-dark(#f3f6f9, #1c2530);
+        --text: light-dark(#1b2530, #e8edf2);
+        --link: light-dark(#0f2d4b, #a3c3d7);
+        --border: light-dark(#5a6c87, #75a5c3);
+      }
+
+      /* 不支援 light-dark() 的舊瀏覽器：退回亮色 */
+      @supports not (color: light-dark(#000, #fff)) {
+        :root {
+          --bg: #ffffff;
+          --card: #f3f6f9;
+          --text: #1b2530;
+          --link: #0f2d4b;
+          --border: #5a6c87;
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
       body {
-        margin: 0; min-height: 100vh; padding: 1.5rem;
-        display: grid; place-items: center;
+        margin: 0;
+        min-block-size: 100vh;
+        min-block-size: 100dvh;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg);
+        color: var(--text);
         font-family: system-ui, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
-        line-height: 1.6;
+        line-height: 1.75;
+        text-align: start;
       }
-      main { max-width: 32rem; text-align: center; }
-      img { height: 5rem; width: auto; }
-      h1 { font-size: 1.5rem; margin: 1rem 0 0.25rem; }
-      .en { margin: 0 0 2rem; }
-      ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+
+      header,
+      main,
+      footer {
+        inline-size: 100%;
+        max-inline-size: 40em;
+        margin-inline: auto;
+        padding-inline: 1rem;
+      }
+
+      main {
+        flex: 1;
+      }
+
+      /* 連結一律有底線，不單靠顏色區分（WCAG 1.4.1） */
       a {
-        display: block; padding: 1rem; border: 1px solid currentColor;
-        border-radius: 0.5rem; font-weight: 600; text-decoration: none;
+        color: var(--link);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
       }
-      a:hover, a:focus-visible { text-decoration: underline; }
-      a small { display: block; font-weight: 400; }
+
+      a:hover {
+        text-decoration-thickness: 0.15em;
+      }
+
+      /* 焦點外框 3px、位移 2px，對比 ≥ 3:1（WCAG 2.4.7、2.4.13） */
+      a:focus-visible {
+        outline: 3px solid var(--link);
+        outline-offset: 2px;
+      }
+
+      /* 跳到主要內容：平時移出畫面，取得焦點時顯示 */
+      .skip-link {
+        position: absolute;
+        inset-inline-start: 1rem;
+        inset-block-start: 0;
+        z-index: 1;
+        padding: 0.75rem 1rem;
+        background: var(--bg);
+        border: 2px solid var(--link);
+        transform: translateY(-150%);
+      }
+
+      .skip-link:focus {
+        transform: none;
+      }
+
+      /* 臺灣無障礙規範的定位點（:::）：永遠可見，點擊範圍 ≥ 44px */
+      .landmark-anchor {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-inline-size: var(--target-size);
+        min-block-size: var(--target-size);
+        font-weight: 700;
+        letter-spacing: 0.1em;
+      }
+
+      header img {
+        display: block;
+        block-size: 5rem;
+        inline-size: auto;
+        margin-block: 0.5rem 1rem;
+      }
+
+      h1 {
+        margin-block: 0 0.25rem;
+        font-size: 1.5rem;
+        line-height: 1.4;
+      }
+
+      .en {
+        margin-block: 0 2rem;
+      }
+
+      .sr-only {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 1rem;
+      }
+
+      .link-card {
+        display: block;
+        min-block-size: var(--target-size);
+        padding: 1rem;
+        background: var(--card);
+        border: 2px solid var(--border);
+        border-radius: 0.5rem;
+        font-weight: 600;
+      }
+
+      .link-card span {
+        display: block;
+      }
+
+      .link-card .desc {
+        font-weight: 400;
+      }
+
+      footer {
+        padding-block: 1rem;
+      }
+
+      footer p {
+        margin-block: 0;
+      }
     </style>
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#C">跳到主要內容</a>
+
+    <header>
+      <a id="U" class="landmark-anchor" href="#U" accesskey="U" title="上方功能區塊">:::</a>
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="/ntpuscs-logo-dark.svg" />
         <img src="/ntpuscs-logo.svg" alt="" width="60" height="80" />
       </picture>
+    </header>
+
+    <main>
+      <a id="C" class="landmark-anchor" href="#C" accesskey="C" title="主要內容區塊">:::</a>
       <h1>國立臺北大學三峽校區學生議會</h1>
-      <p class="en">NTPU Student Parliament (Sanxia Campus)</p>
-      <nav aria-label="主要連結">
+      <p class="en" lang="en">NTPU Student Parliament (Sanxia Campus)</p>
+      <nav aria-labelledby="links-heading">
+        <h2 id="links-heading" class="sr-only">相關網站連結</h2>
         <ul>
           <li>
-            <a href="https://ntpuscs.github.io/Parliamentspage/">
-              議事服務系統<small>議案與議事資訊</small>
+            <a class="link-card" href="https://ntpuscs.github.io/Parliamentspage/">
+              <span>議事服務系統</span>
+              <span class="desc">議案與議事資訊</span>
             </a>
           </li>
           <li>
-            <a href="https://ntpusu.ntpu.edu.tw/s/ntpuscs">
-              學生議會官方網頁<small>國立臺北大學學生自治會網站</small>
+            <a class="link-card" href="https://ntpusu.ntpu.edu.tw/s/ntpuscs">
+              <span>學生議會官方網頁</span>
+              <span class="desc">國立臺北大學學生自治會網站</span>
             </a>
           </li>
         </ul>
       </nav>
     </main>
+
+    <footer>
+      <a id="B" class="landmark-anchor" href="#B" accesskey="B" title="下方功能區塊">:::</a>
+      <p>© 國立臺北大學三峽校區學生議會</p>
+    </footer>
   </body>
 </html>
