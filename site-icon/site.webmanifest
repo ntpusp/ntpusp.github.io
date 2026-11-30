@@ -1,0 +1,14 @@
+{
+  "name": "北大三峽議會",
+  "short_name": "北大三峽議會",
+  "description": "國立臺北大學三峽校區學生議會官方入口",
+  "lang": "zh-Hant-TW",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
+  "icons": [
+    { "src": "/site-icon/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/site-icon/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
