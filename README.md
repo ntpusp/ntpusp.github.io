@@ -18,13 +18,13 @@
 |---|---|
 | `index.html` | 單頁首頁，含圖示連結、JSON-LD 與兩個外部連結 |
 | `favicon.ico`、`favicon.svg` | 瀏覽器分頁圖示；ICO 供不支援 SVG 的瀏覽器使用，SVG 可隨深色主題調色 |
-| `site-icon/` | Android 與 Apple 裝置圖示，以及 `site.webmanifest` |
+| `android-chrome-*.png`、`apple-touch-icon.png`、`site.webmanifest` | Android 與 Apple 裝置圖示，以及 Web App Manifest |
 | `ntpuscs-logo.svg`、`ntpuscs-logo-dark.svg` | 學生議會標誌的淺色與深色版本 |
 
 ## 給議會（或你們用的 AI）：使用前須修改
 
 - 若網址已非 `https://ntpuscs.github.io/`，必須修改 `index.html` 中的 `canonical` 與 JSON-LD 內所有網址。
-- 網站名稱（`國立臺北大學三峽校區學生議會`）出現在 `<title>`、`og:site_name`、JSON-LD 與 `site-icon/site.webmanifest`，修改時須四處一致。
+- 網站名稱（`國立臺北大學三峽校區學生議會`）出現在 `<title>`、`og:site_name`、JSON-LD 與 `site.webmanifest`，修改時須四處一致。
 - 如需公開聯絡信箱，請於 JSON-LD 的 `Organization` 自行加入 `email`。
 - `Parliamentspage` 與首頁共用網域，但兩者的 `<head>` 各自獨立，圖示須分別設定（可援引此處的檔案）。
 
